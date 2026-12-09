@@ -24,6 +24,28 @@ export const metadata: Metadata = {
   title: "AskDev AI — AI Chat Demo",
   description:
     "AskDev AI is a demo AI chat interface for developers. It streams answers token by token, saves conversations in the browser, and works without any API key.",
+  openGraph: {
+    title: "AskDev AI — AI Chat Demo",
+    description:
+      "AskDev AI is a demo AI chat interface for developers. It streams answers token by token, saves conversations in the browser, and works without any API key.",
+    type: "website",
+    url: "https://askdev-ai.vercel.app",
+    images: [
+      {
+        url: "https://askdev-ai.vercel.app/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "AskDev AI — AI Chat Demo",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "AskDev AI — AI Chat Demo",
+    description:
+      "AskDev AI is a demo AI chat interface for developers. It streams answers token by token, saves conversations in the browser, and works without any API key.",
+    images: ["https://askdev-ai.vercel.app/og-image.png"],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
