@@ -27,8 +27,8 @@ export function ChatInput({ onSend, onStop, isStreaming }: ChatInputProps) {
   }
 
   return (
-    <div className="mx-auto w-full max-w-3xl px-4 pb-4">
-      <div className="flex items-end gap-2 rounded-2xl border border-zinc-300 bg-white p-2 shadow-sm focus-within:border-violet-500 focus-within:ring-2 focus-within:ring-violet-200 dark:border-zinc-700 dark:bg-zinc-900 dark:focus-within:ring-violet-900">
+    <div className="relative z-10 mx-auto w-full max-w-3xl px-4 pb-4">
+      <div className="flex items-end gap-2 rounded-2xl border border-edge bg-raised/90 p-2 shadow-[0_12px_32px_rgb(0_0_0/0.45)] backdrop-blur-md transition focus-within:border-accent/60 focus-within:shadow-[0_0_0_3px_rgb(139_92_246/0.25),0_12px_32px_rgb(0_0_0/0.45)]">
         <textarea
           ref={ref}
           rows={1}
@@ -42,13 +42,13 @@ export function ChatInput({ onSend, onStop, isStreaming }: ChatInputProps) {
           }}
           placeholder="Ask about React, TypeScript, Next.js…"
           aria-label="Message AskDev AI"
-          className="max-h-40 flex-1 resize-none bg-transparent px-2 py-2 text-[0.95rem] text-zinc-900 outline-none placeholder:text-zinc-400 dark:text-zinc-100"
+          className="max-h-40 flex-1 resize-none bg-transparent px-2 py-2 text-[0.95rem] text-ink outline-none placeholder:text-faint"
         />
         {isStreaming ? (
           <button
             type="button"
             onClick={onStop}
-            className="shrink-0 rounded-xl bg-zinc-800 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-zinc-700 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200"
+            className="shrink-0 rounded-xl border border-edge bg-panel px-4 py-2.5 text-sm font-medium text-ink transition hover:border-rose-400/50 hover:bg-rose-500/10 hover:text-rose-200"
           >
             Stop
           </button>
@@ -58,13 +58,13 @@ export function ChatInput({ onSend, onStop, isStreaming }: ChatInputProps) {
             onClick={submit}
             disabled={!value.trim()}
             aria-label="Send message"
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-violet-600 text-lg text-white transition hover:bg-violet-500 disabled:cursor-not-allowed disabled:opacity-40"
+            className="bg-brand-gradient flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-lg text-white shadow-[0_6px_18px_rgb(124_58_237/0.45)] ring-1 ring-white/20 transition hover:brightness-110 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none"
           >
             ↑
           </button>
         )}
       </div>
-      <p className="mt-2 text-center text-xs text-zinc-400 dark:text-zinc-500">
+      <p className="mt-2 text-center text-xs text-faint">
         Enter to send · Shift + Enter for a new line · AskDev AI can make mistakes.
       </p>
     </div>

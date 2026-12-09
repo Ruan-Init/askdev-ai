@@ -188,7 +188,9 @@ export default function Home() {
   }
 
   return (
-    <div className="flex h-dvh w-full overflow-hidden bg-white text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100">
+    <div className="relative flex h-dvh w-full overflow-hidden bg-abyss font-sans text-ink">
+      <div aria-hidden className="aurora pointer-events-none absolute inset-0" />
+      <div className="relative z-10 flex h-full w-full overflow-hidden">
       <Sidebar
         conversations={conversations}
         activeId={active?.id ?? null}
@@ -197,20 +199,22 @@ export default function Home() {
         onDelete={handleDelete}
       />
 
-      <main className="flex min-w-0 flex-1 flex-col">
-        <header className="flex items-center justify-between border-b border-zinc-200 px-4 py-3 dark:border-zinc-800">
-          <h1 className="truncate text-sm font-semibold text-zinc-700 dark:text-zinc-200">
+      <main className="relative flex min-w-0 flex-1 flex-col">
+        <header className="flex items-center justify-between border-b border-edge bg-panel/60 px-4 py-3 backdrop-blur-md sm:px-6">
+          <h1 className="truncate font-display text-sm font-semibold tracking-wide text-ink">
             {active?.title ?? "AskDev AI"}
           </h1>
           {mode === "demo" ? (
             <span
               title="Answers are generated locally from a built-in demo script — no API key is used."
-              className="shrink-0 rounded-full bg-amber-100 px-3 py-1 text-xs font-medium text-amber-800 dark:bg-amber-950 dark:text-amber-200"
+              className="flex shrink-0 items-center gap-2 rounded-full border border-amber-400/30 bg-amber-400/10 px-3 py-1 text-xs font-medium text-amber-200"
             >
+              <span aria-hidden className="dot-pulse-amber h-1.5 w-1.5 rounded-full bg-amber-400" />
               Demo mode · mock answers
             </span>
           ) : mode === "openai" ? (
-            <span className="shrink-0 rounded-full bg-emerald-100 px-3 py-1 text-xs font-medium text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200">
+            <span className="flex shrink-0 items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 text-xs font-medium text-emerald-200">
+              <span aria-hidden className="dot-pulse-green h-1.5 w-1.5 rounded-full bg-emerald-400" />
               Live · OpenAI connected
             </span>
           ) : null}
@@ -219,33 +223,36 @@ export default function Home() {
         <div ref={scrollRef} className="flex-1 overflow-y-auto">
           <div className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-4 py-6">
             {!active || active.messages.length === 0 ? (
-              <div className="flex flex-col items-center pt-10 pb-4 text-center">
-                <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-violet-600 text-2xl font-bold text-white">
+              <div className="rise-in relative flex flex-col items-center pt-10 pb-4 text-center">
+                <div aria-hidden className="dot-grid pointer-events-none absolute inset-x-0 top-0 h-56" />
+                <span className="bg-brand-gradient relative flex h-16 w-16 items-center justify-center rounded-2xl font-display text-3xl font-bold text-white shadow-[0_0_36px_rgb(124_58_237/0.55)] ring-1 ring-white/20">
                   ?
                 </span>
-                <h2 className="mt-4 text-2xl font-bold">Ask me about code.</h2>
-                <p className="mt-2 max-w-md text-sm leading-relaxed text-zinc-500 dark:text-zinc-400">
+                <h2 className="mt-5 font-display text-3xl font-bold tracking-tight sm:text-4xl">
+                  Ask me about <span className="text-gradient">code.</span>
+                </h2>
+                <p className="mt-3 max-w-md text-sm leading-relaxed text-mist">
                   I explain React, TypeScript, Next.js and more — with examples.
                   Pick a suggestion below or type your own question.
                 </p>
-                <div className="mt-6 flex flex-wrap justify-center gap-2">
+                <div className="mt-7 flex flex-wrap justify-center gap-2">
                   {SUGGESTIONS.map((s) => (
                     <button
                       key={s}
                       type="button"
                       onClick={() => void handleSend(s)}
                       disabled={isStreaming}
-                      className="rounded-full border border-zinc-300 bg-white px-3.5 py-2 text-sm text-zinc-700 transition hover:border-violet-400 hover:text-violet-700 disabled:opacity-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:border-violet-500 dark:hover:text-violet-300"
+                      className="rounded-xl border border-edge bg-raised/80 px-3.5 py-2 text-sm text-ink shadow-sm transition hover:-translate-y-0.5 hover:border-accent/60 hover:bg-hover hover:text-white hover:shadow-[0_8px_24px_rgb(124_58_237/0.25)] disabled:opacity-50"
                     >
                       {s}
                     </button>
                   ))}
                 </div>
                 {mode === "demo" ? (
-                  <p className="mt-6 max-w-md rounded-lg bg-amber-50 px-4 py-3 text-xs leading-relaxed text-amber-800 dark:bg-amber-950/60 dark:text-amber-200">
+                  <p className="mt-7 max-w-md rounded-xl border border-amber-400/25 bg-amber-400/10 px-4 py-3 text-xs leading-relaxed text-amber-200/90">
                     You are using <strong>demo mode</strong>: answers come from a small
                     built-in script, so no API key is needed. To get real AI answers,
-                    set <code className="font-mono">OPENAI_API_KEY</code> — see the README.
+                    set <code className="font-mono text-amber-100">OPENAI_API_KEY</code> — see the README.
                   </p>
                 ) : null}
               </div>
@@ -265,6 +272,7 @@ export default function Home() {
 
         <ChatInput onSend={(text) => void handleSend(text)} onStop={handleStop} isStreaming={isStreaming} />
       </main>
+      </div>
     </div>
   );
 }

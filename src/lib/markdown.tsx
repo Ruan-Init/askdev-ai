@@ -20,7 +20,7 @@ function renderInline(text: string, keyPrefix: string): ReactNode[] {
       return (
         <code
           key={key}
-          className="rounded bg-zinc-200 px-1.5 py-0.5 font-mono text-[0.85em] text-rose-700 dark:bg-zinc-800 dark:text-rose-300"
+          className="rounded-md border border-accent/25 bg-accent/15 px-1.5 py-0.5 font-mono text-[0.85em] text-accent-bright"
         >
           {part.slice(1, -1)}
         </code>
@@ -67,10 +67,11 @@ export function Markdown({ text }: { text: string }) {
       blocks.push(
         <pre
           key={key++}
-          className="overflow-x-auto rounded-lg bg-zinc-900 p-4 text-sm leading-relaxed text-zinc-100 dark:bg-black"
+          className="overflow-x-auto rounded-xl border border-edge bg-[#080a18] p-4 text-sm leading-relaxed text-zinc-100 shadow-[0_8px_24px_rgb(0_0_0/0.4)]"
         >
           {lang ? (
-            <span className="mb-2 block text-xs font-medium uppercase tracking-wide text-zinc-500">
+            <span className="mb-3 flex items-center gap-2 border-b border-edge pb-2 font-mono text-[0.7rem] font-medium uppercase tracking-widest text-glow">
+              <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-glow shadow-[0_0_6px_rgb(34_211_238/0.9)]" />
               {lang}
             </span>
           ) : null}
@@ -87,19 +88,19 @@ export function Markdown({ text }: { text: string }) {
       const content = renderInline(heading[2], `h${key}`);
       if (level === 1) {
         blocks.push(
-          <h1 key={key++} className="text-xl font-bold">
+          <h1 key={key++} className="font-display text-xl font-bold tracking-tight text-white">
             {content}
           </h1>,
         );
       } else if (level === 2) {
         blocks.push(
-          <h2 key={key++} className="text-lg font-bold">
+          <h2 key={key++} className="font-display text-lg font-bold tracking-tight text-white">
             {content}
           </h2>,
         );
       } else {
         blocks.push(
-          <h3 key={key++} className="text-base font-semibold">
+          <h3 key={key++} className="font-display text-base font-semibold text-white">
             {content}
           </h3>,
         );
@@ -116,7 +117,7 @@ export function Markdown({ text }: { text: string }) {
         i++;
       }
       blocks.push(
-        <ul key={key++} className="list-disc space-y-1 pl-5">
+        <ul key={key++} className="list-disc space-y-1 pl-5 marker:text-accent-bright">
           {items.map((item, idx) => (
             <li key={idx}>{renderInline(item, `ul${key}-${idx}`)}</li>
           ))}
@@ -133,7 +134,7 @@ export function Markdown({ text }: { text: string }) {
         i++;
       }
       blocks.push(
-        <ol key={key++} className="list-decimal space-y-1 pl-5">
+        <ol key={key++} className="list-decimal space-y-1 pl-5 marker:font-mono marker:text-glow">
           {items.map((item, idx) => (
             <li key={idx}>{renderInline(item, `ol${key}-${idx}`)}</li>
           ))}
@@ -152,7 +153,7 @@ export function Markdown({ text }: { text: string }) {
       blocks.push(
         <blockquote
           key={key++}
-          className="border-l-4 border-zinc-300 pl-4 text-zinc-600 italic dark:border-zinc-700 dark:text-zinc-400"
+          className="rounded-r-lg border-l-2 border-glow/70 bg-glow/5 py-1 pl-4 text-mist italic"
         >
           {renderInline(quotes.join(" "), `bq${key}`)}
         </blockquote>,

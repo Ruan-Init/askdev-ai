@@ -10,16 +10,16 @@ interface SidebarProps {
 
 export function Sidebar({ conversations, activeId, onSelect, onNew, onDelete }: SidebarProps) {
   return (
-    <aside className="flex h-full w-72 shrink-0 flex-col border-r border-zinc-200 bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-950">
+    <aside className="relative z-10 flex h-full w-72 shrink-0 flex-col border-r border-edge bg-panel/70 backdrop-blur-md">
       <div className="flex items-center gap-2.5 px-4 pt-5 pb-4">
-        <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-violet-600 text-lg font-bold text-white">
+        <span className="bg-brand-gradient flex h-9 w-9 items-center justify-center rounded-lg font-display text-lg font-bold text-white shadow-[0_0_20px_rgb(124_58_237/0.5)] ring-1 ring-white/20">
           ?
         </span>
         <div>
-          <p className="text-base leading-tight font-bold text-zinc-900 dark:text-zinc-50">
+          <p className="font-display text-base leading-tight font-bold tracking-tight text-ink">
             AskDev AI
           </p>
-          <p className="text-xs text-zinc-500 dark:text-zinc-400">Dev chat assistant</p>
+          <p className="text-xs text-mist">Dev chat assistant</p>
         </div>
       </div>
 
@@ -27,7 +27,7 @@ export function Sidebar({ conversations, activeId, onSelect, onNew, onDelete }: 
         <button
           type="button"
           onClick={onNew}
-          className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm font-medium text-zinc-800 transition hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800"
+          className="bg-brand-gradient w-full rounded-xl px-3 py-2.5 text-sm font-semibold text-white shadow-[0_6px_18px_rgb(124_58_237/0.35)] ring-1 ring-white/15 transition hover:brightness-110 active:scale-[0.98]"
         >
           + New chat
         </button>
@@ -35,7 +35,7 @@ export function Sidebar({ conversations, activeId, onSelect, onNew, onDelete }: 
 
       <nav className="flex-1 overflow-y-auto px-3 pb-3" aria-label="Conversations">
         {conversations.length === 0 ? (
-          <p className="px-2 pt-2 text-sm text-zinc-500 dark:text-zinc-400">
+          <p className="px-2 pt-2 text-sm text-mist">
             No conversations yet. Start a new chat!
           </p>
         ) : (
@@ -50,8 +50,8 @@ export function Sidebar({ conversations, activeId, onSelect, onNew, onDelete }: 
                     title={conv.title}
                     className={`w-full truncate rounded-lg px-3 py-2 pr-9 text-left text-sm transition ${
                       active
-                        ? "bg-violet-100 font-medium text-violet-900 dark:bg-violet-950 dark:text-violet-100"
-                        : "text-zinc-700 hover:bg-zinc-200/70 dark:text-zinc-300 dark:hover:bg-zinc-800"
+                        ? "border border-accent/30 bg-accent/15 font-medium text-white shadow-[inset_2px_0_0_0_#8b5cf6]"
+                        : "border border-transparent text-mist hover:bg-white/5 hover:text-ink"
                     }`}
                   >
                     {conv.title}
@@ -64,7 +64,7 @@ export function Sidebar({ conversations, activeId, onSelect, onNew, onDelete }: 
                     }}
                     title="Delete conversation"
                     aria-label={`Delete conversation "${conv.title}"`}
-                    className="absolute top-1/2 right-2 -translate-y-1/2 rounded px-1.5 py-0.5 text-zinc-400 opacity-0 transition group-hover:opacity-100 hover:bg-zinc-300 hover:text-zinc-800 focus:opacity-100 dark:hover:bg-zinc-700 dark:hover:text-zinc-100"
+                    className="absolute top-1/2 right-2 -translate-y-1/2 rounded px-1.5 py-0.5 text-faint opacity-0 transition group-hover:opacity-100 hover:bg-white/10 hover:text-ink focus:opacity-100"
                   >
                     ✕
                   </button>
@@ -75,11 +75,11 @@ export function Sidebar({ conversations, activeId, onSelect, onNew, onDelete }: 
         )}
       </nav>
 
-      <div className="border-t border-zinc-200 px-4 py-3 text-xs leading-relaxed text-zinc-500 dark:border-zinc-800 dark:text-zinc-400">
+      <div className="border-t border-edge px-4 py-3 text-xs leading-relaxed text-mist">
         <p>
           Built by{" "}
           <a
-            className="font-medium text-zinc-700 underline decoration-zinc-300 underline-offset-2 hover:text-violet-600 dark:text-zinc-200 dark:hover:text-violet-400"
+            className="font-medium text-ink underline decoration-accent/50 underline-offset-2 hover:text-accent-bright"
             href="https://github.com/Ruan-Init"
             target="_blank"
             rel="noreferrer"

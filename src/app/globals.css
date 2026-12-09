@@ -1,40 +1,121 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * AskDev AI — dark futuristic theme.
+ * Deep space-violet canvas, violet → cyan accents, Space Grotesk display
+ * type paired with Inter text and JetBrains Mono code.
+ */
+
+@theme {
+  --color-abyss: #060714;
+  --color-panel: #0b0d1e;
+  --color-raised: #12152c;
+  --color-hover: #181c38;
+  --color-edge: #ffffff14;
+  --color-edge-strong: #ffffff26;
+  --color-ink: #e9eaf6;
+  --color-mist: #9aa1bd;
+  --color-faint: #6b7194;
+  --color-accent: #8b5cf6;
+  --color-accent-bright: #a78bfa;
+  --color-glow: #22d3ee;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-display: var(--font-space-grotesk);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-jetbrains-mono);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-abyss);
+  color: var(--color-ink);
+  font-family: var(--font-inter), system-ui, sans-serif;
+}
+
+::selection {
+  background: rgb(139 92 246 / 0.45);
+  color: #ffffff;
+}
+
+/* Violet → cyan gradient text for display headings */
+.text-gradient {
+  background: linear-gradient(92deg, #c4b5fd 0%, #8b5cf6 42%, #22d3ee 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Violet → cyan gradient surface (buttons, logo marks, avatars) */
+.bg-brand-gradient {
+  background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 45%, #0891b2 130%);
+}
+
+/* Soft aurora wash: violet glow top-left, cyan glow bottom-right */
+.aurora {
+  background:
+    radial-gradient(42rem 26rem at 12% -10%, rgb(124 58 237 / 0.22), transparent 60%),
+    radial-gradient(38rem 24rem at 95% 110%, rgb(34 211 238 / 0.14), transparent 60%),
+    radial-gradient(30rem 20rem at 85% -5%, rgb(99 102 241 / 0.12), transparent 65%);
+}
+
+/* Faint dotted texture for the empty-state hero */
+.dot-grid {
+  background-image: radial-gradient(rgb(255 255 255 / 0.09) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse 90% 80% at 50% 40%, black 30%, transparent 75%);
+}
+
+/* Blinking block caret shown while the answer streams in */
+@keyframes caret-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+.caret-blink {
+  animation: caret-blink 0.9s step-end infinite;
+}
+
+/* Gentle entrance for the empty state and message rows */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.rise-in {
+  animation: rise-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Pulsing status dot (Demo / Live badges) */
+@keyframes dot-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgb(251 191 36 / 0.45); }
+  50% { box-shadow: 0 0 0 4px rgb(251 191 36 / 0); }
+}
+.dot-pulse-amber {
+  animation: dot-pulse 2s ease-in-out infinite;
+}
+@keyframes dot-pulse-green {
+  0%, 100% { box-shadow: 0 0 0 0 rgb(52 211 153 / 0.45); }
+  50% { box-shadow: 0 0 0 4px rgb(52 211 153 / 0); }
+}
+.dot-pulse-green {
+  animation: dot-pulse-green 2s ease-in-out infinite;
 }
 
 /* Slim scrollbars for the chat and sidebar */
 * {
   scrollbar-width: thin;
-  scrollbar-color: rgb(161 161 170 / 0.5) transparent;
+  scrollbar-color: rgb(139 92 246 / 0.45) transparent;
 }
 *::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 *::-webkit-scrollbar-thumb {
-  background: rgb(161 161 170 / 0.5);
+  background: rgb(139 92 246 / 0.45);
   border-radius: 999px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: rgb(139 92 246 / 0.7);
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
 }
